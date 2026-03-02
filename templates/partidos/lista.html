@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Partidos - sigmotaa FC{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="color: #2d3748;"> Historial de Partidos</h2>
+    <a href="/partidos/html/crear" class="btn btn-success"> Nuevo Partido</a>
+</div>
+
+{% if partidos %}
+<div class="stats-grid" style="margin-bottom: 30px;">
+    <div class="stat-card">
+        <div class="stat-label">TOTAL</div>
+        <div class="stat-value">{{ estadisticas.total }}</div>
+        <div class="stat-label">Partidos</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">VICTORIAS</div>
+        <div class="stat-value">{{ estadisticas.victorias }}</div>
+        <div class="stat-label">Partidos</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">EMPATES</div>
+        <div class="stat-value">{{ estadisticas.empates }}</div>
+        <div class="stat-label">Partidos</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">DERROTAS</div>
+        <div class="stat-value">{{ estadisticas.derrotas }}</div>
+        <div class="stat-label">Partidos</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">GOLES A FAVOR</div>
+        <div class="stat-value">{{ estadisticas.goles_favor }}</div>
+        <div class="stat-label">Goles</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">GOLES EN CONTRA</div>
+        <div class="stat-value">{{ estadisticas.goles_contra }}</div>
+        <div class="stat-label">Goles</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">DIFERENCIA</div>
+        <div class="stat-value">{{ estadisticas.diferencia }}</div>
+        <div class="stat-label">Goles</div>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Rival</th>
+            <th>Resultado</th>
+            <th>Local/Visitante</th>
+            <th>Estadio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for partido in partidos %}
+        <tr>
+            <td>{{ partido.fecha_partido.strftime('%d/%m/%Y') }}</td>
+            <td>{{ partido.rival }}</td>
+            <td>
+                <strong style="font-size: 1.2em; color: {% if partido.resultado.value == 'VICTORIA' %}#48bb78{% elif partido.resultado.value == 'EMPATE' %}#ed8936{% else %}#f56565{% endif %};">{{ partido.goles_sigmotaa }} - {{ partido.goles_rival }}</strong>
+                {% if partido.resultado.value == 'VICTORIA' %}
+                <span class="badge badge-success">Victoria</span>
+                {% elif partido.resultado.value == 'EMPATE' %}
+                <span class="badge badge-warning">Empate</span>
+                {% else %}
+                <span class="badge badge-danger">Derrota</span>
+                {% endif %}
+            </td>
+            <td>{{ 'Local' if partido.es_local else 'Visitante' }}</td>
+            <td>{{ partido.estadio or 'N/A' }}</td>
+            <td>
+                <a href="/partidos/html/detalle/{{ partido.id }}" class="btn" style="padding: 8px 16px; font-size: 14px;">Ver Detalle</a>
+                <a href="/estadisticas/html/partido/{{ partido.id }}" class="btn" style="padding: 8px 16px; font-size: 14px; background: #9f7aea;">📊 Stats</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">
+    <strong>ℹ️ No hay partidos registrados</strong><br>
+    Comienza agregando tu primer partido al historial.
+</div>
+<div style="text-align: center; margin-top: 30px;">
+    <a href="/partidos/html/crear" class="btn btn-success" style="font-size: 18px; padding: 15px 30px;"> Registrar Primer Partido</a>
+</div>
+{% endif %}
+{% endblock %}
